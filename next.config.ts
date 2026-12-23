@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static export keeps the portfolio deployable without a Node.js server.
-  output: "export",
+  // Keep the standard Next.js server output so Render can run "next start".
   trailingSlash: true,
 };
 
