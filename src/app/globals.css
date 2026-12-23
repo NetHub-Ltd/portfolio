@@ -18,6 +18,7 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-night: var(--night);
   --font-sans: Arial, Helvetica, sans-serif;
 }
 
