@@ -126,7 +126,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="border-t border-line pt-5 font-mono text-[0.65rem] tracking-wide text-muted">
-                NAIROBI, KENYA · WORKING WITH THE WORLD
+                KENYA · WORKING WITH THE WORLD
               </p>
             </div>
           </aside>
