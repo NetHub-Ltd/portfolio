@@ -2,9 +2,10 @@ name: Portfolio checks
 
 on:
   pull_request:
-    branches: [master]
+    branches: [dev, master]
   push:
-    branches: [master]
+    branches: [dev, master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,3 +33,24 @@ jobs:
 
       - name: Build static site
         run: npm run build
+
+      # The project is a static export, so test the actual generated output
+      # through a local HTTP server rather than using "next start".
+      - name: Smoke test the running site
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory out > /tmp/portfolio-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:4173/ -o /tmp/portfolio-home.html; then
+              break
+            fi
+            sleep 1
+          done
+
+          test -s /tmp/portfolio-home.html
+          grep -qi '<html' /tmp/portfolio-home.html
+          grep -qi '<title>' /tmp/portfolio-home.html
