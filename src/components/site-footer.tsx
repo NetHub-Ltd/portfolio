@@ -7,22 +7,23 @@ export function SiteFooter() {
         <p className="text-sm text-muted">
           © {new Date().getFullYear()} Davie Karanja. Built with intention.
         </p>
-        <div className="flex items-center gap-6">
+        <nav aria-label="Social and contact links" className="flex items-center gap-6">
           <a
-            className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+            className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-ink"
             href="https://github.com/daviekaranja"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             target="_blank"
           >
             <Github aria-hidden="true" size={15} /> GitHub
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
           <a
-            className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+            className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-ink"
             href="mailto:hello@nethub.co.ke"
           >
             Email <ArrowUpRight aria-hidden="true" size={15} />
           </a>
-        </div>
+        </nav>
       </div>
     </footer>
   );
