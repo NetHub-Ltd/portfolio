@@ -78,7 +78,7 @@ const personSchema = {
   description:
     "Software engineer and ICT professional building software, websites and technology systems through NetHub.",
   email: "hello@nethub.co.ke",
-  sameAs: ["https://github.com/daviekaranja", "https://nethub.co.ke"],
+  sameAs: ["https://github.com/daviekaranja"],
   worksFor: {
     "@type": "Organization",
     name: "NetHub",
@@ -101,10 +101,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en">
       <body className={`${manrope.variable} ${dmSerifDisplay.variable} min-h-screen antialiased`}>
-        <a
-          className="skip-link"
-          href="#main"
-        >
+        <a className="skip-link" href="#main">
           Skip to main content
         </a>
         <SiteHeader />
