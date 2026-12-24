@@ -11,7 +11,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/95 backdrop-blur-xl">
       <div className="mx-auto flex min-h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-12">
-        <a aria-label="Davie Karanja — home" className="group flex shrink-0 items-center gap-3" href="#main">
+        <a className="group flex shrink-0 items-center gap-3" href="#main">
           <span className="flex size-9 items-center justify-center rounded-full bg-ink text-sm font-semibold tracking-tight text-canvas">
             DK
           </span>
