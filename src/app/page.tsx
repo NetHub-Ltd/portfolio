@@ -77,27 +77,27 @@ export default function Home() {
           aria-hidden="true"
           className="grain pointer-events-none absolute inset-0 -z-10"
         />
-        <div className="mx-auto grid min-h-[calc(88svh-4.5rem)] max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1.3fr_0.7fr] lg:px-12 lg:py-28">
+        <div className="mx-auto grid min-h-[calc(88svh-4.5rem)] max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14 lg:px-12 lg:py-16">
           <div className="max-w-4xl">
-            <div className="mb-8 flex items-center gap-3">
+            <div className="mb-6 flex items-center gap-3">
               <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
               <p className="eyebrow">
                 Software engineer · ICT professional · Founder
               </p>
             </div>
             <h1
-              className="display-font max-w-4xl text-[clamp(3.4rem,8vw,7.7rem)] leading-[0.94]"
+              className="display-font max-w-4xl text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.94]"
               id="intro-title"
             >
               I build technology that{" "}
               <em className="font-normal text-accent">solves</em> real problems.
             </h1>
-            <p className="mt-9 max-w-xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">
               I build software, websites and technology systems that help
               businesses work better. I care about the problem, the people
               using the solution and the engineering that makes it dependable.
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 className="inline-flex min-h-12 items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-bold text-canvas transition-transform hover:-translate-y-0.5"
                 href="#work"
