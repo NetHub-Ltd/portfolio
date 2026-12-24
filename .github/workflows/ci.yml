@@ -2,7 +2,7 @@ name: Portfolio checks
 
 on:
   pull_request:
-    branches: [dev, master]
+    branches: [dev, master, "fix/**"]
   push:
     branches: [dev, master]
   workflow_dispatch:
