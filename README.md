@@ -40,10 +40,11 @@ npm run lint
 npm run typecheck
 npm run build
 npm run test:a11y
+npm run test:visual
 npm run format:check
 ```
 
-GitHub Actions runs linting, TypeScript checks, a production build and an HTTP smoke test against the same `next start` command used by Render. It verifies canonical and social metadata, structured data, the Open Graph image, `robots.txt` and the XML sitemap. An axe-core audit checks desktop and mobile layouts, including the expanded mobile navigation.
+GitHub Actions runs linting, TypeScript checks, a production build and an HTTP smoke test against the same `next start` command used by Render. It verifies canonical and social metadata, structured data, the Open Graph image, `robots.txt` and the XML sitemap. An axe-core audit checks desktop and mobile layouts, including the expanded mobile navigation. A Playwright visual smoke test asserts button label contrast and visibility across default, hover, pressed, keyboard-focus and forced-colors states, and confirms the hero call-to-action fits in the first viewport at desktop and mobile sizes. Failed visual checks save screenshots under `test-results/visual-smoke/`.
 
 ## SEO and accessibility
 
