@@ -10,6 +10,7 @@ A responsive personal portfolio built with Next.js, TypeScript and Tailwind CSS.
 - Manrope and DM Serif Display typography
 - Lucide React icons
 - ESLint and Prettier
+- Playwright and axe-core for automated accessibility checks
 
 ## Requirements
 
@@ -37,12 +38,12 @@ The production server listens on port 3000 by default. Set `PORT` and `HOSTNAME`
 ```bash
 npm run lint
 npm run typecheck
-npm run format:check
 npm run build
-npm run start
+npm run test:a11y
+npm run format:check
 ```
 
-GitHub Actions runs linting, TypeScript checks, a production build and an HTTP smoke test against the same `next start` command used by Render. The smoke test also checks the homepage metadata, structured data, Open Graph image, robots route and sitemap.
+GitHub Actions runs linting, TypeScript checks, a production build and an HTTP smoke test against the same `next start` command used by Render. It verifies canonical and social metadata, structured data, the Open Graph image, `robots.txt` and the XML sitemap. An axe-core audit checks desktop and mobile layouts, including the expanded mobile navigation.
 
 ## SEO and accessibility
 
