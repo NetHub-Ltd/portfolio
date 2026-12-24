@@ -18,10 +18,11 @@ async function audit(page, label) {
 }
 
 try {
-  const page = await browser.newPage({
+  const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     reducedMotion: "reduce",
   });
+  const page = await context.newPage();
 
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   await audit(page, "desktop homepage");
