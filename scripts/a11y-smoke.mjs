@@ -29,7 +29,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await audit(page, "mobile homepage with navigation closed");
 
-  await page.getByRole("button", { name: "Open site navigation" }).click();
+  await page.locator('summary[aria-label="Open site navigation"]').click();
   await audit(page, "mobile homepage with navigation open");
 } finally {
   await browser.close();
