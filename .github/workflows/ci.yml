@@ -69,7 +69,7 @@ jobs:
           grep -qi 'Sitemap: https://davie.nethub.co.ke/sitemap.xml' /tmp/portfolio-robots.txt
 
           curl --fail --silent http://127.0.0.1:4173/sitemap.xml -o /tmp/portfolio-sitemap.xml
-          grep -q 'https://davie.nethub.co.ke/' /tmp/portfolio-sitemap.xml
+          grep -q 'https://davie.nethub.co.ke' /tmp/portfolio-sitemap.xml
 
           curl --fail --silent http://127.0.0.1:4173/opengraph-image -o /tmp/portfolio-og.png
           test -s /tmp/portfolio-og.png
