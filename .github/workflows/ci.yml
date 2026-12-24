@@ -2,9 +2,9 @@ name: Portfolio checks
 
 on:
   pull_request:
-    branches: [dev, master]
+    branches: [dev, master, "fix/**"]
   push:
-    branches: [dev, master]
+    branches: [dev, master, "feat/**", "fix/**"]
   workflow_dispatch:
 
 permissions:
@@ -34,8 +34,11 @@ jobs:
       - name: Build production server
         run: npm run build
 
+      - name: Install Chromium for accessibility checks
+        run: npx playwright install --with-deps chromium
+
       # Exercise the same production command Render uses, not a static file server.
-      - name: Smoke test the production web service
+      - name: Smoke test the production web service and SEO routes
         shell: bash
         run: |
           set -euo pipefail
@@ -57,3 +60,18 @@ jobs:
           test -s /tmp/portfolio-home.html
           grep -qi '<html' /tmp/portfolio-home.html
           grep -qi '<title>' /tmp/portfolio-home.html
+          grep -qi 'name="description"' /tmp/portfolio-home.html
+          grep -qi 'rel="canonical"' /tmp/portfolio-home.html
+          grep -qi 'property="og:title"' /tmp/portfolio-home.html
+          grep -qi 'application/ld+json' /tmp/portfolio-home.html
+
+          curl --fail --silent http://127.0.0.1:4173/robots.txt -o /tmp/portfolio-robots.txt
+          grep -qi 'Sitemap: https://davie.nethub.co.ke/sitemap.xml' /tmp/portfolio-robots.txt
+
+          curl --fail --silent http://127.0.0.1:4173/sitemap.xml -o /tmp/portfolio-sitemap.xml
+          grep -q 'https://davie.nethub.co.ke' /tmp/portfolio-sitemap.xml
+
+          curl --fail --silent http://127.0.0.1:4173/opengraph-image -o /tmp/portfolio-og.png
+          test -s /tmp/portfolio-og.png
+
+          npm run test:a11y
