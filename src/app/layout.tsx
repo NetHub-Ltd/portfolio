@@ -3,6 +3,7 @@ import { DM_Serif_Display, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { contact, site } from "@/lib/site-content";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -18,7 +19,7 @@ const dmSerifDisplay = DM_Serif_Display({
   display: "swap",
 });
 
-const siteUrl = "https://davie.nethub.co.ke";
+const siteUrl = site.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -77,8 +78,9 @@ const personSchema = {
   jobTitle: "Software Engineer and ICT Professional",
   description:
     "Software engineer and ICT professional building software, websites and technology systems through NetHub.",
-  email: "hello@nethub.co.ke",
-  sameAs: ["https://github.com/daviekaranja"],
+  email: contact.email,
+  telephone: contact.phoneE164,
+  sameAs: [site.github],
   worksFor: {
     "@type": "Organization",
     name: "NetHub",

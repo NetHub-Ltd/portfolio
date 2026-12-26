@@ -15,7 +15,7 @@ export default function OpenGraphImage() {
         style={{
           alignItems: "center",
           background: "#f4f1eb",
-          color: "#25231f",
+          color: "#1f3a2e",
           display: "flex",
           height: "100%",
           justifyContent: "space-between",
