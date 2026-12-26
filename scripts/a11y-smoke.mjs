@@ -2,7 +2,22 @@ import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
 
 const baseUrl = process.env.PORTFOLIO_BASE_URL ?? "http://127.0.0.1:4173";
-const browser = await chromium.launch({ headless: true });
+const routes = [
+  "/",
+  "/work/",
+  "/work/netpay/",
+  "/work/nethub/",
+  "/work/tawala/",
+  "/capabilities/",
+  "/about/",
+  "/contact/",
+];
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.PORTFOLIO_CHROMIUM_EXECUTABLE
+    ? { executablePath: process.env.PORTFOLIO_CHROMIUM_EXECUTABLE }
+    : {}),
+});
 const failures = [];
 
 async function audit(page, label) {
@@ -24,14 +39,18 @@ try {
   });
   const page = await context.newPage();
 
-  await page.goto(baseUrl, { waitUntil: "networkidle" });
-  await audit(page, "desktop homepage");
+  for (const route of routes) {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
+    await audit(page, `desktop ${route}`);
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await audit(page, "mobile homepage with navigation closed");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
+    await audit(page, `mobile ${route} with navigation closed`);
 
-  await page.locator('summary[aria-label="Open site navigation"]').click();
-  await audit(page, "mobile homepage with navigation open");
+    await page.locator('summary[aria-label="Open site navigation"]').click();
+    await audit(page, `mobile ${route} with navigation open`);
+  }
 } finally {
   await browser.close();
 }

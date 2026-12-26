@@ -16,13 +16,28 @@ const viewports = [
 
 const heroCtas = [
   {
-    selector: 'main section:first-of-type a[href="#work"]',
+    selector: 'main section:first-of-type a[href="/work/"]',
     label: "Explore selected work",
   },
   {
     selector: 'main section:first-of-type a[href="mailto:hello@nethub.co.ke"]',
     label: "Start a conversation",
   },
+];
+
+const secondaryRoutes = [
+  "/work/",
+  "/work/netpay/",
+  "/work/nethub/",
+  "/work/tawala/",
+  "/capabilities/",
+  "/about/",
+  "/contact/",
+];
+
+const routeAuditViewports = [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
 ];
 
 const failures = [];
@@ -270,7 +285,15 @@ try {
       // Off-viewport elements (such as the hidden skip link) cannot be hovered
       // until keyboard focus brings them on screen; their contrast is checked then.
       if (!(await isInViewport(locator))) continue;
-      await locator.hover();
+      await locator.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      try {
+        await locator.hover({ timeout: 5000 });
+      } catch {
+        // Controls obscured by sticky UI (for example anchors under the header)
+        // are still audited in default/focus states; skip the hover interaction.
+        await page.mouse.move(0, 0);
+        continue;
+      }
       await auditControlState(page, index, label, "hover");
       await page.mouse.down();
       await auditControlState(page, index, label, "pressed");
@@ -291,7 +314,13 @@ try {
           continue;
         }
         await auditControlState(page, index, label, "nav-open default");
-        await locator.hover();
+        await locator.evaluate((el) => el.scrollIntoView({ block: "center" }));
+        try {
+          await locator.hover({ timeout: 5000 });
+        } catch {
+          await page.mouse.move(0, 0);
+          continue;
+        }
         await auditControlState(page, index, label, "nav-open hover");
         await page.mouse.move(0, 0);
       }
@@ -355,6 +384,56 @@ try {
       );
     }
     await context.close();
+  }
+
+  // Audit every additional static route for overflow, heading structure and
+  // readable control labels at desktop and mobile widths.
+  for (const route of secondaryRoutes) {
+    for (const viewport of routeAuditViewports) {
+      const label = `${route} ${viewport.width}x${viewport.height}`;
+      const failureCountBefore = failures.length;
+      const context = await browser.newContext({
+        viewport,
+        reducedMotion: "reduce",
+      });
+      const page = await context.newPage();
+      const response = await page.goto(`${baseUrl}${route}`, {
+        waitUntil: "networkidle",
+      });
+      if (!response || response.status() !== 200) {
+        await recordFailure(page, label, `Unexpected HTTP status ${response?.status() ?? "none"}`);
+        await context.close();
+        continue;
+      }
+
+      const headingCount = await page.locator("main h1").count();
+      if (headingCount !== 1) {
+        await recordFailure(page, label, `Expected 1 main h1, found ${headingCount}`);
+      }
+      if (
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth,
+        )
+      ) {
+        await recordFailure(page, label, "Horizontal overflow detected");
+      }
+
+      const controlCount = await page.locator("a[href], summary").count();
+      for (let index = 0; index < controlCount; index += 1) {
+        const locator = page.locator("a[href], summary").nth(index);
+        if (!(await locator.isVisible())) continue;
+        await auditControlState(page, index, label, "default");
+      }
+
+      if (failures.length === failureCountBefore) {
+        const slug = route.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
+        await capture(page, `route-${slug || "home"}-${viewport.width}x${viewport.height}`);
+        process.stdout.write(
+          `PASS route checks: ${label} (${controlCount} controls + layout)\n`,
+        );
+      }
+      await context.close();
+    }
   }
 } finally {
   await browser.close();

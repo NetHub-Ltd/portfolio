@@ -7,64 +7,11 @@ import {
   Globe2,
   Server,
 } from "lucide-react";
+import { ContactChannels } from "@/components/contact-channels";
 import { SectionHeading } from "@/components/section-heading";
+import { capabilities, contact, projects, site } from "@/lib/site-content";
 
-const projects = [
-  {
-    number: "01",
-    name: "NetPay",
-    category: "Payment integrations",
-    description:
-      "A payment integration platform in development, designed to help applications connect to payment services through a structured interface.",
-    status: "In development",
-    href: "https://github.com/NetHub-Ltd",
-  },
-  {
-    number: "02",
-    name: "NetHub",
-    category: "Web & digital platforms",
-    description:
-      "The digital home of a technology company, communicating its services, capabilities and value to businesses.",
-    status: "Company platform",
-    href: "https://nethub.co.ke",
-  },
-  {
-    number: "03",
-    name: "Tawala",
-    category: "Business management",
-    description:
-      "A business management platform in development, bringing practical business workflows and information into one system.",
-    status: "In development",
-    href: "https://github.com/NetHub-Ltd",
-  },
-];
-
-const capabilities = [
-  {
-    icon: Code2,
-    title: "Software development",
-    description:
-      "Building web applications, backend services and APIs around real requirements.",
-  },
-  {
-    icon: Globe2,
-    title: "Websites & digital platforms",
-    description:
-      "Creating responsive digital experiences with clear structure, accessibility and purpose.",
-  },
-  {
-    icon: Database,
-    title: "Data & business systems",
-    description:
-      "Designing databases, workflows and the foundations behind useful business software.",
-  },
-  {
-    icon: Server,
-    title: "Infrastructure & systems",
-    description:
-      "Working with Linux, servers, deployment and the systems that keep applications running.",
-  },
-];
+const capabilityIcons = [Code2, Globe2, Database, Server];
 
 export default function Home() {
   return (
@@ -100,14 +47,14 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 className="inline-flex min-h-12 items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-bold text-canvas transition-transform hover:-translate-y-0.5"
-                href="#work"
+                href="/work/"
               >
                 Explore selected work{" "}
                 <ArrowDown aria-hidden="true" size={16} />
               </a>
               <a
                 className="inline-flex min-h-12 items-center gap-2 px-3 py-3 text-sm font-bold text-ink transition-colors hover:text-accent"
-                href="mailto:hello@nethub.co.ke"
+                href={contact.emailHref}
               >
                 Start a conversation{" "}
                 <ArrowUpRight aria-hidden="true" size={16} />
@@ -127,7 +74,7 @@ export default function Home() {
               aria-hidden="true"
               className="absolute -right-10 -top-11 size-56 rounded-full border border-accent/10"
             />
-            <div className="relative ml-auto max-w-[21rem] border border-line bg-surface p-7 shadow-[0_24px_80px_-48px_rgba(37,35,31,0.4)]">
+            <div className="relative ml-auto max-w-[21rem] border border-line bg-surface p-7 shadow-[0_24px_80px_-48px_rgba(31,58,46,0.4)]">
               <div className="flex items-center justify-between border-b border-line pb-5">
                 <span className="eyebrow">A practical mindset</span>
                 <Blocks aria-hidden="true" className="text-accent" size={19} />
@@ -172,7 +119,7 @@ export default function Home() {
             index="01"
             eyebrow="Selected work"
             title="Ideas become useful when they work in the real world."
-            description="A selection of products and platforms I am building through NetHub. Each project reflects a different part of the work: integrations, digital experiences and business systems."
+            description="A selection of products and platforms I am building through NetHub. Each case study explains the problem, the engineering decisions and the skills involved."
           />
           <div className="mt-16 grid gap-4 lg:grid-cols-3">
             {projects.map((project) => (
@@ -194,7 +141,7 @@ export default function Home() {
                   <p className="eyebrow">{project.category}</p>
                   <h3 className="display-font mt-3 text-4xl">{project.name}</h3>
                   <p className="mt-4 text-sm leading-7 text-muted">
-                    {project.description}
+                    {project.summary}
                   </p>
                 </div>
                 <div className="mt-auto flex items-center justify-between border-t border-line pt-6">
@@ -202,13 +149,10 @@ export default function Home() {
                     {project.status}
                   </span>
                   <a
-                    aria-label={`Explore ${project.name} via NetHub`}
                     className="text-xs font-bold text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
-                    href={project.href}
-                    rel="noopener noreferrer"
-                    target="_blank"
+                    href={`/work/${project.slug}/`}
                   >
-                    Explore <span aria-hidden="true">↗</span>
+                    Read {project.name} case study <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </article>
@@ -231,7 +175,7 @@ export default function Home() {
           />
           <div className="mt-16 grid gap-x-12 md:grid-cols-2">
             {capabilities.map((capability, index) => {
-              const Icon = capability.icon;
+              const Icon = capabilityIcons[index];
               return (
                 <article
                   className="grid grid-cols-[3rem_minmax(0,1fr)] gap-5 border-t border-line py-8"
@@ -282,11 +226,12 @@ export default function Home() {
             </p>
             <a
               className="mt-9 inline-flex min-h-11 items-center gap-2 border-b border-white/45 pb-2 text-sm font-bold transition-colors hover:border-white"
-              href="https://github.com/daviekaranja"
+              href={site.github}
               rel="noopener noreferrer"
               target="_blank"
             >
               Follow the work on GitHub{" "}
+              <span className="sr-only">(opens in a new tab)</span>
               <ArrowUpRight aria-hidden="true" size={16} />
             </a>
           </div>
@@ -298,7 +243,7 @@ export default function Home() {
         className="section-rule py-24 sm:py-28"
         id="contact"
       >
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl">
             <p className="eyebrow">04 / 04 · Contact</p>
             <h2
@@ -309,16 +254,11 @@ export default function Home() {
             </h2>
             <p className="mt-6 max-w-lg text-base leading-7 text-muted">
               I am open to conversations about meaningful projects,
-              opportunities and collaborations.
+              opportunities and collaborations. Call, message on WhatsApp or
+              send an email.
             </p>
           </div>
-          <a
-            className="inline-flex min-h-12 w-fit items-center gap-4 border-b border-ink pb-3 text-lg font-bold transition-colors hover:border-accent hover:text-accent"
-            href="mailto:hello@nethub.co.ke"
-          >
-            hello@nethub.co.ke{" "}
-            <ArrowUpRight aria-hidden="true" size={20} />
-          </a>
+          <ContactChannels layout="row" />
         </div>
       </section>
     </main>
