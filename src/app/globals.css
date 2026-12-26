@@ -3,7 +3,7 @@
 :root {
   --canvas: #f4f1eb;
   --surface: #fbfaf7;
-  --ink: #25231f;
+  --ink: #1f3a2e;
   --muted: #716d65;
   --line: #ded9cf;
   --accent: #a34e35;
@@ -87,7 +87,7 @@
 }
 
 .grain {
-  background-image: radial-gradient(#25231f 0.45px, transparent 0.45px);
+  background-image: radial-gradient(#1f3a2e 0.45px, transparent 0.45px);
   background-size: 7px 7px;
   opacity: 0.045;
 }

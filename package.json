@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test:a11y": "node scripts/a11y-smoke.mjs",
     "test:visual": "node scripts/visual-smoke.mjs",
+    "test:seo": "node scripts/seo-smoke.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
